@@ -1,0 +1,1109 @@
+/* ==========================================================================
+   Design System & Base Styles
+   ========================================================================== */
+
+:root {
+    --bg-primary: #08060f;
+    --bg-secondary: #0f0d1a;
+    --accent-purple: #8338ec;
+    --accent-pink: #ff758f;
+    --accent-cyan: #a2d2ff;
+    --accent-gold: #ffe169;
+    --text-primary: #ffffff;
+    --text-secondary: #c7c4e2;
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-shadow: rgba(0, 0, 0, 0.5);
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Floating Ambient Blur Blobs */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+body::before {
+    top: 15%;
+    left: -10%;
+    background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
+}
+
+body::after {
+    bottom: 20%;
+    right: -10%;
+    background: radial-gradient(circle, var(--accent-pink) 0%, transparent 70%);
+}
+
+/* Canvas Background */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: all; /* allow mouse movement interactions */
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Glassmorphism Utility
+   ========================================================================== */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.03) 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.03) 70%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    transition: all 0.8s ease;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+    left: 100%;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(157, 78, 221, 0.15);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero-section {
+    margin-top: 40px;
+}
+
+.hero-card {
+    text-align: center;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    border-color: rgba(157, 78, 221, 0.2);
+}
+
+.stars-icon {
+    font-size: 2.2rem;
+    color: var(--accent-gold);
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.glow-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff 30%, #e0aaff 60%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(157, 78, 221, 0.3);
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.scroll-badge {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+/* ==========================================================================
+   Sections & Content
+   ========================================================================== */
+
+.section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.section.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.section-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--accent-purple);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.text-justify {
+    text-align: justify;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.text-justify strong {
+    color: var(--text-primary);
+}
+
+/* Constellation Graphic (Section 1) */
+.constellation-graphic {
+    position: relative;
+    height: 120px;
+    margin-top: 30px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.constellation-graphic .fa-star {
+    position: absolute;
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    animation: twinkle 1.5s infinite alternate;
+}
+
+.star-1 { top: 30px; left: 15%; animation-delay: 0.2s !important; }
+.star-2 { top: 70px; left: 35%; animation-delay: 0.6s !important; }
+.star-3 { top: 20px; left: 55%; animation-delay: 0s !important; }
+.star-4 { top: 80px; left: 75%; animation-delay: 0.9s !important; }
+.star-5 { top: 40px; left: 90%; animation-delay: 0.4s !important; }
+
+.connection-line-1, .connection-line-2 {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255,183,3,0.3), rgba(255,183,3,0));
+    transform-origin: 0 0;
+}
+
+/* ==========================================================================
+   Interactive Timeline (Our Monday)
+   ========================================================================== */
+
+.timeline-card {
+    border-color: rgba(157, 78, 221, 0.15);
+}
+
+.timeline {
+    position: relative;
+    border-left: 2px solid rgba(157, 78, 221, 0.2);
+    margin: 10px 0 10px 15px;
+    padding-left: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    text-align: left;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-icon {
+    position: absolute;
+    left: -40px; /* aligns directly over the vertical border line */
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    border: 3px solid var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.75rem;
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.4);
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-icon {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px var(--accent-pink);
+    border-color: var(--text-primary);
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 18px;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(157, 78, 221, 0.25);
+    transform: translateX(3px);
+}
+
+.timeline-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--accent-cyan);
+}
+
+.timeline-content p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Compliments Grid (3D Flip Cards)
+   ========================================================================== */
+
+.compliments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    perspective: 1000px;
+}
+
+@media (max-width: 600px) {
+    .compliments-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.flip-card {
+    background-color: transparent;
+    height: 180px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.flip-card-front {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.05);
+    transform: rotateY(0deg);
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.card-front-icon {
+    font-size: 2rem;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+}
+
+.action-hint {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(255, 0, 127, 0.05) 100%);
+    border-color: rgba(157, 78, 221, 0.3);
+    transform: rotateY(180deg);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+}
+
+.card-back-icon {
+    font-size: 1.5rem;
+    color: var(--accent-pink);
+    margin-bottom: 8px;
+}
+
+.flip-card-back p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #f1f0f7;
+}
+
+/* Swap visibilities on hover/flipped */
+.flip-card:hover .flip-card-front,
+.flip-card.flipped .flip-card-front {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.flip-card:hover .flip-card-back,
+.flip-card.flipped .flip-card-back {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================================================
+   Custom Music Player
+   ========================================================================== */
+
+.player-card {
+    text-align: center;
+    border-color: rgba(0, 240, 255, 0.15);
+}
+
+.custom-player {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.vinyl-container {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.vinyl-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.5s ease;
+}
+
+.vinyl-img.playing {
+    animation: rotateVinyl 8s linear infinite;
+}
+
+.vinyl-center {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--bg-primary);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.track-details h3 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.track-details p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Progress bar */
+.progress-container {
+    background: rgba(255, 255, 255, 0.1);
+    height: 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-bar {
+    background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    position: relative;
+    transition: width 0.1s linear;
+}
+
+.progress-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+/* Controls */
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--accent-cyan);
+}
+
+.play-btn {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 1.1rem;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.play-btn:hover {
+    background: var(--accent-cyan);
+    color: var(--bg-primary);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Volume */
+.volume-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.volume-container i {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Floating Music Indicator */
+.music-indicator-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(18, 14, 37, 0.7);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.music-indicator-floating.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.music-indicator-floating:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.music-indicator-floating .bar {
+    width: 3px;
+    height: 15px;
+    background: var(--accent-cyan);
+    border-radius: 2px;
+    transform-origin: bottom;
+    transition: height 0.2s ease;
+}
+
+.music-indicator-floating.active .bar {
+    animation: bounceBar 1.2s ease infinite alternate;
+}
+
+.music-indicator-floating.active .bar:nth-child(1) { animation-delay: 0.1s; }
+.music-indicator-floating.active .bar:nth-child(2) { animation-delay: 0.4s; }
+.music-indicator-floating.active .bar:nth-child(3) { animation-delay: 0.2s; }
+.music-indicator-floating.active .bar:nth-child(4) { animation-delay: 0.5s; }
+
+/* ==========================================================================
+   Wish Generator
+   ========================================================================== */
+
+.wish-card {
+    text-align: center;
+    border-color: rgba(255, 0, 127, 0.1);
+}
+
+.wish-intro {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.wish-box {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 25px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.wish-box.active {
+    border-color: rgba(157, 78, 221, 0.4);
+    background: rgba(157, 78, 221, 0.05);
+}
+
+.wish-text {
+    font-size: 1rem;
+    color: #e2e1e9;
+    font-style: italic;
+}
+
+.wish-box.active .wish-text {
+    animation: fadeInText 0.5s ease-out;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 0, 127, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 0, 127, 0.4);
+    filter: brightness(1.1);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Invitation Card
+   ========================================================================== */
+
+.invitation-card {
+    text-align: center;
+    border-color: rgba(255, 183, 3, 0.15);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 183, 3, 0.02) 100%);
+}
+
+.invite-question {
+    font-size: 1.1rem;
+    color: #e2e1e9;
+    margin-bottom: 30px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 60px;
+    position: relative;
+}
+
+.choice-btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+    z-index: 10;
+}
+
+.yes-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
+}
+
+.no-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 5;
+}
+
+/* When the No button moves dynamically */
+.no-btn.moving {
+    position: fixed; /* absolute relative to viewport so it can float outside parent easily */
+    transition: top 0.2s cubic-bezier(0.19, 1, 0.22, 1), left 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Success Message Container */
+.success-message {
+    display: none;
+    margin-top: 15px;
+    animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.success-message h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+}
+
+.success-message p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.success-message .small-text {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 15px;
+}
+
+.heart-beat {
+    font-size: 3rem;
+    color: var(--accent-pink);
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: heartBeat 1.2s infinite;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.app-footer {
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   Keyframes & Animations
+   ========================================================================== */
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); text-shadow: 0 0 10px rgba(255, 183, 3, 0.4); }
+    100% { transform: scale(1.05); text-shadow: 0 0 25px rgba(255, 183, 3, 0.8); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes rotateVinyl {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes bounceBar {
+    0% { transform: scaleY(0.3); }
+    100% { transform: scaleY(1.1); }
+}
+
+@keyframes fadeInText {
+    0% { opacity: 0; transform: translateY(5px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.12); }
+    70% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Polaroid Slider Styles
+   ========================================================================== */
+
+.polaroid-card {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.polaroid-slider {
+    position: relative;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.polaroid-container {
+    position: relative;
+    height: 380px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.polaroid-slide {
+    position: absolute;
+    width: 280px;
+    background: #fbfbf9;
+    padding: 12px 12px 25px 12px;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 2px 5px rgba(0,0,0,0.2);
+    color: #2c2c2c;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.9) rotate(0deg);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                visibility 0.5s ease;
+    z-index: 1;
+}
+
+/* Apply staggered random-like rotation when active for vintage photo feel */
+.polaroid-slide:nth-child(1).active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) rotate(-1.5deg);
+    z-index: 5;
+}
+
+.polaroid-slide:nth-child(2).active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) rotate(2deg);
+    z-index: 5;
+}
+
+.polaroid-slide:nth-child(3).active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) rotate(-0.8deg);
+    z-index: 5;
+}
+
+.polaroid-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: block;
+}
+
+.polaroid-caption {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+    font-weight: 500;
+    color: #4a4a4a;
+    font-style: italic;
+    font-family: var(--font-body);
+}
+
+.slider-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.nav-arrow {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.nav-arrow:hover {
+    background: var(--accent-cyan);
+    color: var(--bg-primary);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.slider-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: var(--accent-cyan);
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Telegram Note Widget Styles
+   ========================================================================== */
+
+.note-card {
+    border-color: rgba(0, 240, 255, 0.1);
+}
+
+.note-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.note-textarea {
+    width: 100%;
+    height: 100px;
+    padding: 15px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.note-textarea:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+}
+
+.note-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.send-note-btn {
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+    align-self: center;
+}
+
+.send-note-btn:hover {
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+}

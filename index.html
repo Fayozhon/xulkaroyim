@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Хулкаройим ✨</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Canvas Confetti for the Yes Button celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Interactive Background Canvas -->
+    <canvas id="starfield"></canvas>
+
+    <div class="app-container">
+        <!-- Floating audio icon indicator when music is playing -->
+        <div class="music-indicator-floating" id="floatingMusicIndicator" onclick="scrollToPlayer()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <!-- Header Hero Section -->
+        <header class="hero-section">
+            <div class="glass-card hero-card">
+                <div class="stars-icon"><i class="fa-solid fa-sparkles text-gold"></i></div>
+                <h1 class="glow-text">Привет, Хулкаройим! ✨</h1>
+                <p class="subtitle">Сайт, созданный с симпатией и вдохновением</p>
+                <div class="scroll-badge">
+                    <span>Листай ниже</span>
+                    <i class="fa-solid fa-chevron-down bounce"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Section 1: Constellation Concept -->
+            <section class="section fade-in">
+                <div class="glass-card info-card">
+                    <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <h2>Твоё имя — целое созвездие</h2>
+                    <p class="text-justify">
+                        Знаешь ли ты, что в узбекской культуре имя <strong>Хулкар</strong> (Xulkar) означает созвездие <strong>Плеяды</strong>? 
+                        Это группа прекрасных, ярких звёзд на ночном небе, которые веками притягивали взгляды путешественников и романтиков.
+                    </p>
+                    <p class="text-justify">
+                        Этот сайт наполнен интерактивными звёздами на фоне. Попробуй поводить мышкой по экрану — звёзды будут следовать за твоим движением, объединяясь в созвездия. Совсем как твоё имя соединяет теплоту и сияние.
+                    </p>
+                    <div class="constellation-graphic">
+                        <i class="fa-solid fa-star star-1"></i>
+                        <i class="fa-solid fa-star star-2"></i>
+                        <i class="fa-solid fa-star star-3"></i>
+                        <i class="fa-solid fa-star star-4"></i>
+                        <i class="fa-solid fa-star star-5"></i>
+                        <span class="connection-line-1"></span>
+                        <span class="connection-line-2"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1.5: Timeline of Our Monday -->
+            <section class="section fade-in">
+                <div class="glass-card timeline-card">
+                    <div class="card-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                    <h2>Хроники нашего понедельника 🗓️</h2>
+                    <p class="section-subtitle" style="margin-bottom: 30px;">Наша первая встреча в деталях</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa-solid fa-store-slash"></i></div>
+                            <div class="timeline-content">
+                                <h3>Закрытый базар 😅</h3>
+                                <p>Повести тебя за босоножками и только на месте вспомнить, что в понедельник этот базар закрыт... Я чувствовал себя главным «дебилом» дня, но это сразу задало весёлый и непредсказуемый тон нашей встрече!</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa-solid fa-route"></i></div>
+                            <div class="timeline-content">
+                                <h3>Прогулка на Максима Горького 🌳</h3>
+                                <p>Уютная атмосфера, долгие разговоры обо всем на свете и классное времяпрепровождение. Время пролетело абсолютно незаметно!</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+                            <div class="timeline-content">
+                                <h3>Те самые босоножки и каблуки 👠</h3>
+                                <p>Покупка, которая удалась на все 100%! Новые босоножки и каблуки смотрятся на тебе невероятно красиво и очень тебе идут.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="timeline-content">
+                                <h3>В обиду не дам 🛡️</h3>
+                                <p>Когда тот продавец кроссовок повёл себя нагло... Хорошо, что ты меня вовремя остановила, но знай: рядом со мной ты всегда в безопасности, и я никому не позволю относиться к тебе без уважения.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Flip Compliment Cards -->
+            <section class="section fade-in">
+                <h2 class="section-title">Маленькие детали ✨</h2>
+                <p class="section-subtitle">Наведи на карточки или нажми, чтобы открыть их</p>
+                
+                <div class="compliments-grid">
+                    <!-- Card 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card">
+                                <i class="fa-solid fa-eye card-front-icon"></i>
+                                <h3>Взгляд</h3>
+                                <span class="action-hint">Посмотреть <i class="fa-solid fa-arrow-rotate-right"></i></span>
+                            </div>
+                            <div class="flip-card-back glass-card">
+                                <i class="fa-solid fa-wand-magic-sparkles card-back-icon"></i>
+                                <p>У тебя очень выразительные и искренние глаза, в которых чувствуется ум и глубина. В них приятно смотреть.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card">
+                                <i class="fa-solid fa-face-smile-beam card-front-icon"></i>
+                                <h3>Улыбка</h3>
+                                <span class="action-hint">Посмотреть <i class="fa-solid fa-arrow-rotate-right"></i></span>
+                            </div>
+                            <div class="flip-card-back glass-card">
+                                <i class="fa-solid fa-sun card-back-icon"></i>
+                                <p>Твоя улыбка моментально преображает всё вокруг и заряжает тёплой энергией. Чаще улыбайся!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card">
+                                <i class="fa-solid fa-feather card-front-icon"></i>
+                                <h3>Легкость</h3>
+                                <span class="action-hint">Посмотреть <i class="fa-solid fa-arrow-rotate-right"></i></span>
+                            </div>
+                            <div class="flip-card-back glass-card">
+                                <i class="fa-solid fa-dove card-back-icon"></i>
+                                <p>С тобой невероятно просто и приятно общаться. Время пролетает незаметно, и это очень ценно.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card">
+                                <i class="fa-solid fa-hand-holding-heart card-front-icon"></i>
+                                <h3>Доброта</h3>
+                                <span class="action-hint">Посмотреть <i class="fa-solid fa-arrow-rotate-right"></i></span>
+                            </div>
+                            <div class="flip-card-back glass-card">
+                                <i class="fa-solid fa-mountain card-back-icon"></i>
+                                <p>Твои слова о том, что ты готова поддержать и выслушать, очень дороги. Для такой девушки действительно хочется сворачивать горы.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2.5: Aesthetic Polaroid Slider -->
+            <section class="section fade-in">
+                <div class="glass-card polaroid-card">
+                    <div class="card-icon"><i class="fa-solid fa-camera-retro"></i></div>
+                    <h2>Уютная атмосфера ✨</h2>
+                    <p class="section-subtitle">Маленькие зарисовки настроения</p>
+                    
+                    <div class="polaroid-slider">
+                        <div class="polaroid-container">
+                            <!-- Slide 1 -->
+                            <div class="polaroid-slide active">
+                                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=80" alt="Cozy Coffee" class="polaroid-img">
+                                <div class="polaroid-caption">
+                                    <p>Уютная встреча начинается с простых разговоров за чашкой кофе...</p>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="polaroid-slide">
+                                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=500&auto=format&fit=crop&q=80" alt="City Lights" class="polaroid-img">
+                                <div class="polaroid-caption">
+                                    <p>Огни вечернего города, когда никуда не хочется спешить...</p>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="polaroid-slide">
+                                <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=500&auto=format&fit=crop&q=80" alt="Starry Sky" class="polaroid-img">
+                                <div class="polaroid-caption">
+                                    <p>Звезды светят ярче, когда рядом правильные люди...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slider Controls -->
+                        <div class="slider-nav">
+                            <button class="nav-arrow prev-arrow" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="slider-dots" id="sliderDots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <button class="nav-arrow next-arrow" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Music Player -->
+            <section class="section fade-in" id="musicPlayerSection">
+                <div class="glass-card player-card">
+                    <h2>Уютная атмосфера 🎵</h2>
+                    <p class="subtitle">Включи музыку для настроения при просмотре сайта</p>
+                    
+                    <div class="custom-player">
+                        <div class="track-info">
+                            <div class="vinyl-container">
+                                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=60" alt="Vinyl Cover" class="vinyl-img" id="vinylImg">
+                                <div class="vinyl-center"></div>
+                            </div>
+                            <div class="track-details">
+                                <h3 id="trackTitle">Lofi Chill Journey</h3>
+                                <p id="trackArtist">Sweet Moments</p>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="progress-container" id="progressContainer">
+                            <div class="progress-bar" id="progressBar"></div>
+                            <div class="progress-time">
+                                <span id="currentTime">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Player Controls -->
+                        <div class="player-controls">
+                            <button class="control-btn" id="prevBtn" title="Предыдущий трек">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button class="control-btn play-btn" id="playBtn" title="Воспроизвести">
+                                <i class="fa-solid fa-play" id="playIcon"></i>
+                            </button>
+                            <button class="control-btn" id="nextBtn" title="Следующий трек">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+
+                        <!-- Volume Control -->
+                        <div class="volume-container">
+                            <i class="fa-solid fa-volume-low" id="volumeIcon"></i>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="80" class="volume-slider">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Daily Wish Generator -->
+            <section class="section fade-in">
+                <div class="glass-card wish-card">
+                    <div class="card-icon"><i class="fa-solid fa-gift"></i></div>
+                    <h2>Пожелание на сегодня ✨</h2>
+                    <p class="wish-intro">Каждый день приносит что-то хорошее. Нажми на кнопку, чтобы получить маленькое вдохновение на сегодня:</p>
+                    
+                    <div class="wish-box" id="wishBox">
+                        <p class="wish-text" id="wishText">Нажми на кнопку ниже, чтобы открыть теплое пожелание...</p>
+                    </div>
+                    
+                    <button class="action-btn" id="wishBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Получить пожелание
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section 5: The Date Invitation -->
+            <section class="section fade-in">
+                <div class="glass-card invitation-card" id="inviteCard">
+                    <div class="card-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                    <h2>Маленькое предложение 😉</h2>
+                    <p class="invite-question">Как ты смотришь на то, чтобы как-нибудь выпить чашечку кофе или вместе прогуляться?</p>
+                    
+                    <div class="btn-group">
+                        <button class="choice-btn yes-btn" id="yesBtn">
+                            <i class="fa-solid fa-check"></i> Да, с удовольствием!
+                        </button>
+                        <button class="choice-btn no-btn" id="noBtn">
+                            Нет <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Hidden sweet message displayed upon "Yes" -->
+                    <div class="success-message" id="successMessage">
+                        <i class="fa-solid fa-heart-pulse heart-beat"></i>
+                        <h3>Ура! Отличная идея! ✨</h3>
+                        <p>Напиши мне в Telegram / WhatsApp, и мы обсудим, когда и где будет удобно встретиться.</p>
+                        <p class="small-text">С нетерпением буду ждать! 😊</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Telegram Star Note Widget -->
+            <section class="section fade-in">
+                <div class="glass-card note-card">
+                    <div class="card-icon"><i class="fa-solid fa-paper-plane"></i></div>
+                    <h2>Записка на звезде ✉️</h2>
+                    <p class="section-subtitle">Хочешь оставить мне небольшое послание или предложить идею? Напиши это здесь:</p>
+                    
+                    <div class="note-container">
+                        <textarea id="telegramNote" placeholder="Напиши что-нибудь теплое, смешное или просто пожелай хорошего дня..." class="note-textarea"></textarea>
+                        
+                        <button class="action-btn send-note-btn" id="sendNoteBtn">
+                            <i class="fa-solid fa-meteor"></i> Отправить в космос (Telegram)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Сделано специально для Хулкаройим • 2026</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
